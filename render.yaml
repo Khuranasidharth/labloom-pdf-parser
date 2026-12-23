@@ -2,5 +2,10 @@ services:
   - type: web
     name: labloom-pdf-parser
     env: python
-    buildCommand: ""
-    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000 --no-access-log
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: PDF_PARSER_SHARED_SECRET
+        sync: false
